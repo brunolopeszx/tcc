@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferecer Serviços - Bairro Resolve</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header>
+        <div class="container container-navegacao">
+            <a href="index.html" class="logotipo">
+                BAIRRO <span>Resolve</span>
+            </a>
+            <ul class="menu-navegacao">
+                <li><a href="index.html" class="link-menu">Início</a></li>
+                <li><a href="profissionais.html" class="link-menu">Serviços</a></li>
+                <li><a href="oferecer-servico.html" class="link-menu link-ativo">Oferecer serviço</a></li>
+                <li><a href="index.html#sobre" class="link-menu">Sobre nós</a></li>
+            </ul>
+            <div class="acoes-navegacao" id="area-usuario">
+                <a href="login.html" class="botao botao-contorno">Entrar</a>
+                <a href="cadastro.html" class="botao botao-principal">Criar conta</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="caixa-cadastro caixa-ampla">
+            <h1 class="titulo-secao titulo-formulario">Ofereça seus serviços no bairro</h1>
+            <p class="subtitulo-secao subtitulo-formulario">
+                Informe seu serviço, região e número de contato. Nossa equipe irá avaliar seu cadastro e entrar em contato pelo número informado.
+            </p>
+
+            <div id="confirmacao-proposta" class="alerta-sucesso">
+                <strong>Cadastro de serviço enviado para avaliação!</strong> Nossa equipe analisará seus dados e entrará em contato pelo telefone informado.
+            </div>
+
+            <form id="form-oferecer-servico" action="https://staticforms.dev" method="POST">
+                <input type="hidden" name="apiKey" value="sf_4e2e4aca0f400e89fb05df71">
+                <input type="hidden" name="subject" value="Nova Candidatura de Profissional - Bairro Resolve">
+
+                <div class="grupo-formulario">
+                    <label for="prof-nome">Seu nome completo</label>
+                    <input type="text" id="prof-nome" name="name" class="campo-formulario" placeholder="Ex: João da Silva" required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="prof-telefone">Número para contato (WhatsApp / Telefone)</label>
+                    <input type="tel" id="prof-telefone" name="phone" class="campo-formulario" placeholder="(51) 99999-9999" required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="prof-email">E-mail (opcional)</label>
+                    <input type="email" id="prof-email" name="email" class="campo-formulario" placeholder="seuemail@exemplo.com">
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="prof-categoria">Qual é o seu serviço principal?</label>
+                    <select id="prof-categoria" name="$categoria_servico" class="campo-formulario" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="Eletricista">Eletricista</option>
+                        <option value="Encanador">Encanador</option>
+                        <option value="Pintor">Pintor</option>
+                        <option value="Diarista">Diarista</option>
+                        <option value="Outro">Outro serviço do bairro</option>
+                    </select>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="prof-especialidades">Especialidades / serviços que você faz</label>
+                    <input type="text" id="prof-especialidades" name="$especialidades" class="campo-formulario" placeholder="Ex: Troca de chuveiro, quadro de disjuntores, tomadas" required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="prof-bairros">Bairros que você atende</label>
+                    <input type="text" id="prof-bairros" name="$bairros" class="campo-formulario" placeholder="Ex: Centro, Passo do Sabão, Santa Isabel" required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="prof-experiencia">Tempo de experiência / sobre o seu trabalho</label>
+                    <textarea id="prof-experiencia" name="message" class="campo-formulario" rows="3" placeholder="Conte há quanto tempo trabalha na área e detalhes do seu atendimento..." required></textarea>
+                </div>
+
+                <button type="submit" class="botao botao-secundario largura-total botao-grande">
+                    Enviar para Avaliação
+                </button>
+            </form>
+
+            <div id="lista-minhas-propostas" class="bloco-propostas-enviadas"></div>
+        </div>
+    </main>
+
+    <script src="sistema.js"></script>
+</body>
+</html>

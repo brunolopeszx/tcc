@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços e Profissionais - Bairro Resolve</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header>
+        <div class="container container-navegacao">
+            <a href="index.html" class="logotipo">
+                BAIRRO <span>Resolve</span>
+            </a>
+            <ul class="menu-navegacao">
+                <li><a href="index.html" class="link-menu">Início</a></li>
+                <li><a href="profissionais.html" class="link-menu link-ativo">Serviços</a></li>
+                <li><a href="index.html#como-funciona" class="link-menu">Como funciona</a></li>
+                <li><a href="index.html#sobre" class="link-menu">Sobre nós</a></li>
+                <li><a href="oferecer-servico.html" class="link-menu">Oferecer serviço</a></li>
+            </ul>
+            <div class="acoes-navegacao" id="area-usuario">
+                <a href="login.html" class="botao botao-contorno">Entrar</a>
+                <a href="cadastro.html" class="botao botao-principal">Criar conta</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="espacamento-secao">
+        <div class="container">
+            <h1 class="titulo-secao titulo-pagina">Serviços e Profissionais</h1>
+            <p class="subtitulo-secao subtitulo-pagina">Clique em uma categoria da lista abaixo para abrir os trabalhadores disponíveis</p>
+
+            <div class="formulario-busca barra-filtro-bairros">
+                <div class="grupo-campo">
+                    <input type="text" id="filtro-bairro-lista" class="campo-busca" oninput="filtrarPorBairroNaLista()" placeholder="Filtrar por bairro (Ex: Centro, Passo do Sabão, Santa Isabel)">
+                </div>
+                <button type="button" class="botao botao-principal" onclick="filtrarPorBairroNaLista()">Filtrar Bairro</button>
+                <button type="button" class="botao botao-contorno" onclick="limparFiltroBairro()">Limpar</button>
+            </div>
+
+            <div class="lista-categorias-acordeao" id="container-acordeao"></div>
+        </div>
+    </main>
+
+    <div id="modal-solicitacao" class="modal-fundo" onclick="fecharModalSeClicarFora(event)">
+        <div class="modal-caixa">
+            <button type="button" class="botao-fechar-modal" onclick="fecharSolicitacao()" aria-label="Fechar janela">&times;</button>
+            <h2 class="titulo-secao titulo-modal">Solicitar Serviço</h2>
+            <p class="subtitulo-secao subtitulo-modal">Profissional escolhido: <strong id="nome-profissional-modal" class="texto-destaque-primario"></strong></p>
+
+            <div id="confirmacao-pedido" class="alerta-sucesso">
+                <strong>Solicitação enviada!</strong> O profissional escolhido recebeu seu pedido e responderá em breve pela plataforma.
+            </div>
+
+            <form id="form-solicitacao" onsubmit="enviarSolicitacao(event)">
+                <div class="grupo-formulario">
+                    <label for="solicitante-nome">Seu nome</label>
+                    <input type="text" id="solicitante-nome" class="campo-formulario" placeholder="Digite seu nome" required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="solicitante-bairro">Seu bairro / endereço</label>
+                    <input type="text" id="solicitante-bairro" class="campo-formulario" placeholder="Ex: Passo do Sabão" required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="solicitante-data">Data preferencial</label>
+                    <input type="date" id="solicitante-data" class="campo-formulario" required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="solicitante-descricao">O que você precisa?</label>
+                    <textarea id="solicitante-descricao" class="campo-formulario" rows="3" placeholder="Descreva brevemente o serviço desejado..." required></textarea>
+                </div>
+
+                <button type="submit" class="botao botao-principal largura-total botao-grande">
+                    Confirmar Solicitação
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="sistema.js"></script>
+</body>
+</html>

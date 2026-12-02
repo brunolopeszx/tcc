@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - Bairro Resolve</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header>
+        <div class="container container-navegacao">
+            <a href="index.html" class="logotipo">
+                BAIRRO <span>Resolve</span>
+            </a>
+            <div class="acoes-navegacao">
+                <a href="index.html" class="botao botao-contorno">← Voltar ao início</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="caixa-cadastro">
+            <h1 class="titulo-secao titulo-formulario">Entrar na conta</h1>
+            <p class="subtitulo-secao subtitulo-formulario">Acesse sua conta do Bairro Resolve.</p>
+
+            <div id="mensagem-erro" class="alerta-erro">
+                E-mail ou senha incorretos. Verifique os dados ou crie uma conta.
+            </div>
+
+            <form id="form-login">
+                <div class="grupo-formulario">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" class="campo-formulario" placeholder="seuemail@exemplo.com" required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" class="campo-formulario" placeholder="Digite sua senha" required>
+                </div>
+
+                <button type="submit" class="botao botao-principal largura-total botao-grande">
+                    Entrar
+                </button>
+            </form>
+
+            <p class="texto-rodape-formulario">
+                Ainda não tem conta? <a href="cadastro.html" class="link-destaque">Cadastre-se</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="sistema.js"></script>
+</body>
+</html>
